@@ -1,6 +1,6 @@
 import { LEVELS, SHAKE_LEVELS, DONUT_LEVELS } from './levels.js';
 
-const late = i => (i >= 9 && i <= 18 ? 15 : 0); // extra seconds on levels 10-19 (Coffee Shop, Bakery, Hospital)
+const late = i => (i >= 9 && i <= 18 ? 5 : 0); // extra seconds on levels 10-19 (Coffee Shop, Bakery, Hospital)
 
 // Restaurants in unlock order. Beating every level of one unlocks the next. `levels: null` = content not built yet.
 // Station slots are fixed (soda / burger / fries = drink, cooked item, fried item); each shop re-skins them:
