@@ -1,5 +1,7 @@
 import { LEVELS, SHAKE_LEVELS, DONUT_LEVELS } from './levels.js';
 
+const late = i => (i >= 9 && i <= 18 ? 15 : 0); // extra seconds on levels 10-19 (Coffee Shop, Bakery, Hospital)
+
 // Restaurants in unlock order. Beating every level of one unlocks the next. `levels: null` = content not built yet.
 // Station slots are fixed (soda / burger / fries = drink, cooked item, fried item); each shop re-skins them:
 //   foods[slot]: icon, machine name, price, cy (glow offset behind the item), surf [x toward room, y] where the finished item sits on its machine.
@@ -24,7 +26,7 @@ export const SHOPS = [
     colors: { wall: 0xfff1b8, trim: 0xe63946, tileA: '#fff6d6', tileB: '#f4c542' }
   },
   {
-    id: 'coffee', name: 'Coffee Shop', icon: '☕', menuItem: 'soda', levels: [...LEVELS, ...DONUT_LEVELS].map((l, i) => ({ ...l, time: l.time + (i === 19 ? 60 : 30) })),
+    id: 'coffee', name: 'Coffee Shop', icon: '☕', menuItem: 'soda', levels: [...LEVELS, ...DONUT_LEVELS].map((l, i) => ({ ...l, time: l.time + (i === 19 ? 60 : 30) + late(i) })),
     endless: { patMult: 1.2 }, // cups add walking, so a little more patience
     cups: true, // every drink needs a cup from the cabinet before a machine will start
     foods: {
@@ -45,7 +47,7 @@ export const SHOPS = [
     id: 'bakery', name: 'Bakery', icon: '🧁', menuItem: 'burger',
     // Burger Joint curve with no puddles; donut levels get more patience for the fridge and mixer walk. 16-20 use the shake levels' timing.
     levels: [...LEVELS, ...SHAKE_LEVELS].map(({ intro, puddles, ...l }, i) => ({
-      ...l, items: [...l.items.filter(t => t !== 'shake'), 'choco'],
+      ...l, time: l.time + late(i), items: [...l.items.filter(t => t !== 'shake'), 'choco'],
       patience: l.items.includes('fries') ? Math.round(l.patience * 1.3) : l.patience,
       ...(i === 2 ? { intro: '🍩 New: Donuts! Grab dough from the fridge, run the mixer, then fill the donut maker' } : {})
     })),
@@ -71,7 +73,7 @@ export const SHOPS = [
     // Burger Joint layout. Item slots: burger = pills, fries = bandage, soda = liquid medicine (made on the medicine machine from a mix).
     // Everything burns on every level. Liquid levels get more patience for the extra step. 16-20 use the shake levels' timing.
     levels: [...LEVELS, ...SHAKE_LEVELS].map(({ intro, puddles, ...l }, i) => ({
-      ...l, items: i < 2 ? ['burger', 'fries', 'fax'] : ['burger', 'fries', 'soda', 'fax'], burn: 12,
+      ...l, time: l.time + late(i), items: i < 2 ? ['burger', 'fries', 'fax'] : ['burger', 'fries', 'soda', 'fax'], burn: 12,
       patience: i < 2 ? l.patience : Math.round(l.patience * 1.3),
       ...(i === 2 ? { intro: '🧪 New: Liquid medicine! Run the mixer, then take the mix to the medicine machine' } : {})
     })),
