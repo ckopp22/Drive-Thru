@@ -77,6 +77,7 @@ export const STATIONS = {
   fries2:  { time: 6.5, burns: true, type: 'fries' },
   // Burger Joint levels 16+: the shake needs milk from the fridge and the worker standing at the mixer; it never burns.
   shake:   { time: 5, needs: 'milk', stand: true },
+  shake2:  { time: 5, type: 'shake', stand: true }, // Santa's Shop: a second tree table, no ingredient needed
   // Coffee Shop levels 16+: the donut needs a plain one from the table and the worker standing at the microwave; it never burns.
   donut:   { time: 5, needs: 'rawdonut', stand: true },
   // Bakery: dough from the fridge, run through the mixer (it keeps going on its own), then fed to the donut maker.

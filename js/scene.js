@@ -735,6 +735,7 @@ const MACHINE_BUILD = {
       part(G('Icosahedron', .07, 0), 0xffc828, 0, 1.8, -.2, g);
       [[.12, 1.0], [-.1, 1.2]].forEach(([x, y], i) => part(G('Sphere', .05, 5, 4), i ? 0x4cb8ff : 0xe63946, x, y, -.02, g));
     },
+    shake2(g) { MACHINE_BUILD.santa.shake(g); },
     fridge(g) { // sapling table: workbench stacked with bare trees
       box(1.0, .75, .8, 0x8b5a2b, 0, .375, 0, g);
       box(1.0, .08, .8, 0xe63946, 0, .79, 0, g);
@@ -943,7 +944,7 @@ function buildKitchen(scene, billboards, hits) {
   ];
   if (L.fries2) extraHits.push(hit('fries2', 1.1, .9, 1.3, L.fries2.x, .45, L.fries2.z));
   // Special-item stations (Burger Joint shake: mixer + fridge; Coffee Shop donut: microwave + table), toggled by world.setShake.
-  const BONUS = { shake: [1.2, 1.2, 1.2, .7], fridge: [1.1, 1.9, 1.0, .95], donut: [1.2, 1.2, 1.2, .7], donuts: [1.1, 1.0, 1.1, .5], mix: [1.2, 1.2, 1.2, .7], doughfridge: [1.1, 1.9, 1.0, .95], blend: [1.2, 1.2, 1.2, .7], blend2: [1.2, 1.2, 1.2, .7], fishfridge: [1.1, 1.9, 1.0, .95], vegfridge: [1.1, 1.9, 1.0, .95] };
+  const BONUS = { shake: [1.2, 1.2, 1.2, .7], shake2: [1.2, 1.2, 1.2, .7], fridge: [1.1, 1.9, 1.0, .95], donut: [1.2, 1.2, 1.2, .7], donuts: [1.1, 1.0, 1.1, .5], mix: [1.2, 1.2, 1.2, .7], doughfridge: [1.1, 1.9, 1.0, .95], blend: [1.2, 1.2, 1.2, .7], blend2: [1.2, 1.2, 1.2, .7], fishfridge: [1.1, 1.9, 1.0, .95], vegfridge: [1.1, 1.9, 1.0, .95] };
   const bonusKeys = Object.keys(BONUS).filter(k => L[k]);
   const shakeHits = bonusKeys.map(k => hit(k, BONUS[k][0], BONUS[k][1], BONUS[k][2], L[k].x, BONUS[k][3], L[k].z));
   shakeHits.forEach(h => hits.splice(hits.indexOf(h), 1));
@@ -958,9 +959,9 @@ function buildKitchen(scene, billboards, hits) {
   }
 
   const viz = {};
-  for (const k of ['soda', 'choco', 'burger', 'fries', 'burger2', 'fries2', 'shake', 'donut', 'mix', 'blend', 'blend2', 'fax']) if (L[k]) viz[k] = makeStationViz(STATIONS[k].type || k, L[k].x, L[k].z, billboards);
+  for (const k of ['soda', 'choco', 'burger', 'fries', 'burger2', 'fries2', 'shake', 'shake2', 'donut', 'mix', 'blend', 'blend2', 'fax']) if (L[k]) viz[k] = makeStationViz(STATIONS[k].type || k, L[k].x, L[k].z, billboards);
   for (const k in viz) scene.add(viz[k].root);
-  for (const k of ['shake', 'donut', 'mix', 'blend', 'blend2']) if (viz[k]) viz[k].root.visible = false;
+  for (const k of ['shake', 'shake2', 'donut', 'mix', 'blend', 'blend2']) if (viz[k]) viz[k].root.visible = false;
   return { viz, lid, trays, machines, signs, trayHits, extraHits, shakeHits };
 }
 
@@ -1172,7 +1173,7 @@ export function fitCamera(camera, aspect) {
 
 export function buildWorld() {
   const L = activeShop().layout;
-  for (const k of ['soda', 'choco', 'burger', 'fries', 'burger2', 'fries2', 'bin', 'cabinet', 'shake', 'fridge', 'donut', 'donuts', 'mix', 'doughfridge', 'blend', 'blend2', 'fax', 'fishfridge', 'vegfridge']) {
+  for (const k of ['soda', 'choco', 'burger', 'fries', 'burger2', 'fries2', 'bin', 'cabinet', 'shake', 'shake2', 'fridge', 'donut', 'donuts', 'mix', 'doughfridge', 'blend', 'blend2', 'fax', 'fishfridge', 'vegfridge']) {
     if (!L[k]) continue;
     const sd = L[k].x < 0 ? -1 : 1;
     SPOTS[k === 'bin' ? 'trash' : k] = { x: sd * 1.9, z: L[k].z, face: sd * Math.PI / 2 };
@@ -1331,7 +1332,7 @@ export function buildWorld() {
     mopPos: mop.position,
     // Level setup: show the milkshake mixer and milk fridge and make them tappable (or hide them).
     setShake(on) {
-      for (const k of ['shake', 'fridge', 'donut', 'donuts', 'mix', 'doughfridge', 'blend', 'blend2', 'fishfridge', 'vegfridge']) if (machines[k]) { machines[k].visible = on; if (viz[k]) viz[k].root.visible = on; }
+      for (const k of ['shake', 'shake2', 'fridge', 'donut', 'donuts', 'mix', 'doughfridge', 'blend', 'blend2', 'fishfridge', 'vegfridge']) if (machines[k]) { machines[k].visible = on; if (viz[k]) viz[k].root.visible = on; }
       shakeHits.forEach(h => {
         const i = hits.indexOf(h);
         if (on && i < 0) hits.push(h);

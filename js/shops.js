@@ -121,9 +121,9 @@ export const SHOPS = [
   },
   {
     id: 'santa', name: "Santa's Shop", icon: '🎁', menuItem: 'burger', levels: [...LEVELS, ...SHAKE_LEVELS],
-    // Burger Joint layout and levels. soda = candy cane, burger = wrapped present, fries = cookies, shake = christmas tree (bare tree from the sapling table, decorated at the tree table).
+    // Burger Joint layout and levels. soda = candy cane, burger = wrapped present, fries = cookies, shake = christmas tree (decorated at either tree table, no ingredient).
     endless: {},
-    puddles: true,
+    noNeed: ['shake'], // both tree tables decorate a tree from scratch
     foods: {
       soda:   { icon: '🍭', machine: 'candy cane machine', price: 2, cy: .05,  surf: [.45, .56] },
       burger: { icon: '🎁', machine: 'wrapping station',   price: 4, cy: -.09, surf: [0, .9] },
@@ -131,7 +131,7 @@ export const SHOPS = [
       shake:  { icon: '🎄', machine: 'tree table',         price: 5, cy: -.02, surf: [0, .95] }
     },
     layout: {
-      shake: { x: 2.55, z: 3 }, fridge: { x: -2.55, z: 2.9 },
+      shake: { x: 2.55, z: 3 }, shake2: { x: -2.55, z: 2.9 },
       soda: { x: -2.55, z: -1.2 }, burger: { x: 2.55, z: -1.2 }, fries: { x: -2.55, z: 1.6 },
       burger2: { x: 2.55, z: .4 }, fries2: { x: -2.55, z: .2 }, bin: { x: 2.6, z: 1.6 }
     },

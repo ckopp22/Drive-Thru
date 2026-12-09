@@ -18,7 +18,7 @@ export function createLogic(world, hooks, opts = {}) {
   const worker = world.worker;
   const st = {};
   const cups = !!activeShop().cups; // drinks need a cup from the cabinet before a machine starts
-  const needOf = k => (activeShop().needs || {})[typeOf(k)] || STATIONS[k].needs;
+  const needOf = k => (activeShop().noNeed || []).includes(typeOf(k)) ? undefined : (activeShop().needs || {})[typeOf(k)] || STATIONS[k].needs;
   const altOf = k => (activeShop().alt || {})[typeOf(k)]; // a second recipe on the same machine
   const comboOf = k => (activeShop().combo || {})[typeOf(k)]; // a machine that needs a base plus one topping (either order)
   const noBurn = activeShop().noBurn || [];
@@ -375,7 +375,7 @@ export function startGame(root, level, levels, cb, opts = {}) {
   const lopts = { burn: cfg.burn, trays: cfg.trays };
   function helperStops() {
     const sh = activeShop();
-    return ['soda', 'choco', 'burger', 'fries', 'fax', ...(cfg.items.includes('shake') ? ['shake', 'fridge'] : []), ...(cfg.items.includes('donut') ? ['donut', 'donuts'] : []), ...(cfg.extra ? ['burger2', 'fries2'] : []), ...(sh.cups ? ['cabinet'] : []), ...(sh.needs && cfg.items.includes('fries') ? ['mix', 'doughfridge'] : []), ...(sh.alt && cfg.items.includes('soda') ? ['blend', 'blend2'] : []), ...(sh.combo ? ['fishfridge', 'vegfridge'] : [])].filter(k => sh.layout[k]);
+    return ['soda', 'choco', 'burger', 'fries', 'fax', ...(cfg.items.includes('shake') ? ['shake', 'fridge', 'shake2'] : []), ...(cfg.items.includes('donut') ? ['donut', 'donuts'] : []), ...(cfg.extra ? ['burger2', 'fries2'] : []), ...(sh.cups ? ['cabinet'] : []), ...(sh.needs && cfg.items.includes('fries') ? ['mix', 'doughfridge'] : []), ...(sh.alt && cfg.items.includes('soda') ? ['blend', 'blend2'] : []), ...(sh.combo ? ['fishfridge', 'vegfridge'] : [])].filter(k => sh.layout[k]);
   }
   // Food shops: helpers sometimes grab a machine's ready (or burnt) food and bin it.
   function helperLoot() {
@@ -549,7 +549,7 @@ export function startGame(root, level, levels, cb, opts = {}) {
     e.preventDefault();
     if (paused || ended || dying) return;
     const k = world.pick(e.clientX, e.clientY);
-    if (!k || (ITEMS.includes(k) && !(STATIONS[k].type && k !== 'blend2' ? cfg.extra : (!!activeShop().combo && (k === 'burger' || k === 'fries')) || cfg.items.includes(k === 'mix' ? 'fries' : typeOf(k) === 'blend' ? 'soda' : k)))) return;
+    if (!k || (ITEMS.includes(k) && !(STATIONS[k].type && k !== 'blend2' && k !== 'shake2' ? cfg.extra : (!!activeShop().combo && (k === 'burger' || k === 'fries')) || cfg.items.includes(k === 'mix' ? 'fries' : typeOf(k) === 'blend' ? 'soda' : typeOf(k))))) return;
     if (world.helperBlocks(k)) { world.helperShoo(k); audio.playSfx('tap'); world.worker.walkTo(world.helperWaitSpot(k)); return; } // queue up behind the helper; tap again once it leaves
     if (k === 'mop') {
       audio.playSfx('tap');
@@ -627,7 +627,7 @@ export function startGame(root, level, levels, cb, opts = {}) {
     logic.update(step);
     orders.update(step);
     if (world.worker.moving) audio.playSfx('walk');
-    for (const k of ITEMS) audio.setLoop('st' + k, logic.st[k].state === 'making' ? (k.startsWith('soda') || k === 'choco' || k === 'shake' || k === 'mix' || typeOf(k) === 'blend' || ['coffee', 'hospital'].includes(activeShop().id) ? 'fill' : 'sizzle') : null);
+    for (const k of ITEMS) audio.setLoop('st' + k, logic.st[k].state === 'making' ? (k.startsWith('soda') || k === 'choco' || k === 'shake' || k === 'shake2' || k === 'mix' || typeOf(k) === 'blend' || ['coffee', 'hospital'].includes(activeShop().id) ? 'fill' : 'sizzle') : null);
     world.update(step, clock);
     if (logic.hands.length) { endHint('make'); showHint('tray', 'Tap a numbered tray to set it down'); }
     const m = logic.trays.findIndex(t => orders.matches(t));
