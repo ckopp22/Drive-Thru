@@ -118,6 +118,24 @@ export const SHOPS = [
       burger2: { x: 2.55, z: .4 }, fries2: { x: -2.55, z: .2 }, bin: { x: 2.6, z: 1.6 }
     },
     colors: { wall: 0xf4ead5, trim: 0xb3262b, tileA: '#f7efdc', tileB: '#c9a66b' }
+  },
+  {
+    id: 'santa', name: "Santa's Shop", icon: '🎁', menuItem: 'burger', levels: [...LEVELS, ...SHAKE_LEVELS],
+    // Burger Joint layout and levels. soda = candy cane, burger = wrapped present, fries = cookies, shake = christmas tree (bare tree from the sapling table, decorated at the tree table).
+    endless: {},
+    puddles: true,
+    foods: {
+      soda:   { icon: '🍭', machine: 'candy cane machine', price: 2, cy: .05,  surf: [.45, .56] },
+      burger: { icon: '🎁', machine: 'wrapping station',   price: 4, cy: -.09, surf: [0, .9] },
+      fries:  { icon: '🍪', machine: 'cookie oven',        price: 3, cy: -.05, surf: [0, .85] },
+      shake:  { icon: '🎄', machine: 'tree table',         price: 5, cy: -.02, surf: [0, .95] }
+    },
+    layout: {
+      shake: { x: 2.55, z: 3 }, fridge: { x: -2.55, z: 2.9 },
+      soda: { x: -2.55, z: -1.2 }, burger: { x: 2.55, z: -1.2 }, fries: { x: -2.55, z: 1.6 },
+      burger2: { x: 2.55, z: .4 }, fries2: { x: -2.55, z: .2 }, bin: { x: 2.6, z: 1.6 }
+    },
+    colors: { wall: 0xe8f4ec, trim: 0xc8283a, tileA: '#fdfdfd', tileB: '#2f8f4a' }
   }
 ];
 

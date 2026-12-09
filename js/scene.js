@@ -204,6 +204,38 @@ function sushiItem(type, g) {
   }
 }
 
+function santaItem(type, g) {
+  if (type === 'soda') { // candy cane: red and white stripes with a hooked top
+    for (let i = 0; i < 5; i++) part(G('Cylinder', .05, .05, .09, 8), i % 2 ? 0xffffff : 0xe63946, 0, .05 + i * .09, 0, g);
+    part(G('Torus', .1, .05, 6, 10, Math.PI), 0xe63946, -.1, .5, 0, g);
+    part(G('Cylinder', .05, .05, .08, 8), 0xffffff, -.2, .45, 0, g);
+  } else if (type === 'burger') { // low poly wrapped present: red box, gold ribbon and bow
+    box(.38, .3, .38, 0xe63946, 0, .15, 0, g);
+    box(.4, .31, .08, 0xffc828, 0, .15, 0, g);
+    box(.08, .31, .4, 0xffc828, 0, .15, 0, g);
+    part(G('Icosahedron', .07, 0), 0xffc828, -.07, .34, 0, g).scale.set(1.2, .7, .8);
+    part(G('Icosahedron', .07, 0), 0xffc828, .07, .34, 0, g).scale.set(1.2, .7, .8);
+    box(.06, .06, .06, 0xe0a800, 0, .33, 0, g);
+  } else if (type === 'fries') { // three cookies on a tray
+    box(.5, .025, .36, 0xb8bcc4, 0, .012, 0, g);
+    [[-.15, .06], [.14, .06], [0, -.09]].forEach(([x, z]) => {
+      part(G('Cylinder', .1, .1, .04, 10), 0xd9a05b, x, .045, z, g);
+      [[-.04, 0], [.04, .03], [.01, -.04]].forEach(([a, b]) => box(.025, .02, .025, 0x4a2a14, x + a, .07, z + b, g));
+    });
+  } else if (type === 'milk') { // bare tree: trunk and one green cone, ready to be decorated
+    part(G('Cylinder', .05, .05, .1, 6), 0x6b3a1e, 0, .05, 0, g);
+    part(G('Cone', .2, .4, 8), 0x2f8f4a, 0, .3, 0, g);
+  } else { // 'shake': decorated christmas tree with star, baubles and a pot
+    part(G('Cylinder', .1, .08, .1, 8), 0xb3541e, 0, .05, 0, g);
+    part(G('Cone', .22, .26, 8), 0x2f8f4a, 0, .23, 0, g);
+    part(G('Cone', .17, .24, 8), 0x3aa85a, 0, .4, 0, g);
+    part(G('Cone', .11, .2, 8), 0x2f8f4a, 0, .55, 0, g);
+    part(G('Icosahedron', .06, 0), 0xffc828, 0, .7, 0, g);
+    [[.12, .2, .1, 0xe63946], [-.1, .22, .12, 0x4cb8ff], [.04, .38, .13, 0xffc828], [-.08, .4, -.09, 0xe63946], [.05, .55, .05, 0x4cb8ff]]
+      .forEach(([x, y, z, c]) => part(G('Sphere', .03, 5, 4), c, x, y, z, g));
+  }
+}
+
 export function makeItem(type) {
   const g = new THREE.Group();
   if (type === 'burnt') { // a charred lump, carried to the bin
@@ -225,7 +257,7 @@ export function makeItem(type) {
     return g;
   }
   const id = activeShop().id;
-  (id === 'hospital' ? hospitalItem : id === 'coffee' ? coffeeItem : id === 'bakery' ? bakeryItem : id === 'sushi' ? sushiItem : burgerItem)(type, g);
+  (id === 'hospital' ? hospitalItem : id === 'coffee' ? coffeeItem : id === 'bakery' ? bakeryItem : id === 'sushi' ? sushiItem : id === 'santa' ? santaItem : burgerItem)(type, g);
   return g;
 }
 
@@ -667,6 +699,49 @@ const MACHINE_BUILD = {
       box(.5, .13, .05, 0x3f9b3a, -.05, 1.35, .45, g);
       part(G('Cylinder', .02, .1, .5, 8), 0xff8c1a, .02, 1.08, .46, g).rotation.z = Math.PI / 2;
       box(.05, .5, .05, 0x555d66, .38, .45, .44, g);
+    }
+  },
+  santa: {
+    soda(g) { // candy cane machine
+      box(1.1, 1.8, .9, 0xffffff, 0, .9, 0, g);
+      for (let i = 0; i < 6; i++) box(1.12, .15, .92, 0xe63946, 0, .15 + i * .3, 0, g);
+      box(1.1, .2, .9, 0x2f8f4a, 0, 1.9, 0, g);
+      box(.9, .7, .05, 0xdff6ff, 0, 1.3, .47, g);
+      [-.25, 0, .25].forEach(x => { box(.06, .4, .06, 0xe63946, x, 1.3, .5, g); box(.14, .06, .06, 0xe63946, x - .04, 1.52, .5, g); });
+      box(.18, .2, .2, 0x444444, 0, .78, .5, g);
+      box(.6, .06, .35, 0x9a9a9a, 0, .5, .45, g);
+    },
+    burger(g) { // present wrapping station: counter with a roll of paper and a ribbon
+      box(1.4, .8, 1.0, 0x2f8f4a, 0, .4, 0, g);
+      box(1.45, .08, 1.05, 0xe63946, 0, .84, 0, g);
+      box(.12, .09, 1.05, 0xffc828, 0, .85, 0, g);
+      box(1.4, 1.0, .1, 0x9a9a9a, 0, 1.3, -.45, g);
+      part(G('Cylinder', .16, .16, .5, 10), 0xe63946, 0, 1.55, -.3, g).rotation.z = Math.PI / 2;
+      part(G('Cylinder', .17, .17, .1, 10), 0xffc828, 0, 1.55, -.3, g).rotation.z = Math.PI / 2;
+    },
+    fries(g) { // cookie oven
+      box(1.2, .8, 1.0, 0xb3541e, 0, .4, 0, g);
+      box(1.0, .05, .8, 0x3a3a3f, 0, .82, 0, g);
+      box(.9, .5, .05, 0x2a2a2e, 0, .5, .52, g);
+      box(.8, .3, .02, 0xff7a2f, 0, .5, .55, g);
+      box(.7, .06, .06, 0xffffff, 0, .78, .55, g);
+      part(G('Cylinder', .07, .07, .06, 8), 0xffc828, .45, .95, .2, g);
+    },
+    shake(g) { // tree table: workbench with a trunk stand, tree and star
+      box(1.1, .75, .9, 0x8b5a2b, 0, .375, 0, g);
+      box(1.1, .1, .9, 0x2f8f4a, 0, .8, 0, g);
+      box(.6, .06, .35, 0xffffff, 0, .86, .3, g);
+      part(G('Cone', .25, .9, 8), 0x2f8f4a, 0, 1.3, -.2, g);
+      part(G('Icosahedron', .07, 0), 0xffc828, 0, 1.8, -.2, g);
+      [[.12, 1.0], [-.1, 1.2]].forEach(([x, y], i) => part(G('Sphere', .05, 5, 4), i ? 0x4cb8ff : 0xe63946, x, y, -.02, g));
+    },
+    fridge(g) { // sapling table: workbench stacked with bare trees
+      box(1.0, .75, .8, 0x8b5a2b, 0, .375, 0, g);
+      box(1.0, .08, .8, 0xe63946, 0, .79, 0, g);
+      [-.25, .05, .3].forEach((x, i) => {
+        part(G('Cylinder', .04, .04, .2, 6), 0x6b3a1e, x, .93, .05 * i, g);
+        part(G('Cone', .15, .7, 8), 0x2f8f4a, x, 1.3, .05 * i, g);
+      });
     }
   },
   hospital: {
