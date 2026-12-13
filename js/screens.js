@@ -54,7 +54,7 @@ function menu() {
       <button class="round-btn" id="nextShop" aria-label="Next restaurant">›</button>
     </div>
     <button class="btn yellow big" id="play">PLAY</button>
-    <button class="btn wide" id="how">HOW TO PLAY</button>`, 'screen menu');
+    <button class="round-btn" id="how" aria-label="How to play">?</button>`, 'screen menu');
   const card = s.querySelector('.shop-card'), play = s.querySelector('#play');
   const prevB = s.querySelector('#prevShop'), nextB = s.querySelector('#nextShop');
   let bg = s.querySelector('.menu-bg'), bgTimer = 0, menuScene = null;

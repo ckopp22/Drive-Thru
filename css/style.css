@@ -378,6 +378,7 @@ img.slot { width: 56px; height: 56px; display: block; }
 .menu-bg.locked { filter: blur(9px) grayscale(1) brightness(.8); }
 .screen.menu > :not(.menu-bg) { position: relative; z-index: 1; }
 .screen.menu { overflow: hidden; }
+.screen.menu #how { position: absolute; top: var(--pad-top); right: var(--pad-right); color: #fff; font-family: inherit; font-weight: 900; font-size: 26px; }
 
 
 /* White haze behind the menu title */
