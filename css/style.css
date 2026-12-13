@@ -381,7 +381,7 @@ img.slot { width: 56px; height: 56px; display: block; }
 
 
 /* White haze behind the menu title */
-.screen.menu .title { position: relative; }
+.screen.menu .title { position: relative; top: calc(-1 * clamp(0px, 25vh - 150px, 80px)); }
 .screen.menu .title::before {
   content: '';
   position: absolute;
@@ -398,6 +398,13 @@ img.slot { width: 56px; height: 56px; display: block; }
 /* Screen transitions (kept under 250 ms) */
 .screen { animation: screenIn .2s ease-out; }
 @keyframes screenIn { from { opacity: 0; transform: translateY(10px); } }
+
+/* Cloud puffs between maps */
+.clouds { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+.clouds i { position: absolute; width: max(46vw, 26vh); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle at 50% 35%, #fff 45%, #e3f3ff 100%); animation: puffIn .3s var(--d) cubic-bezier(.3,1.4,.6,1) both; }
+.clouds.out i { animation: puffOut .45s var(--d) ease-in both; }
+@keyframes puffIn { from { opacity: 0; transform: scale(.2); } }
+@keyframes puffOut { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); } }
 
 /* Coins fly from the order to the money counter */
 .coin { animation: coinFly .8s ease-in forwards; opacity: 0; }

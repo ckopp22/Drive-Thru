@@ -63,7 +63,7 @@ function menu() {
   let idx = Math.max(0, SHOPS.indexOf(curShop()));
   if (!shopUnlocked(idx)) idx = 0;
   const iconHtml = (sh, open) => !open ? lockHtml() : shopIcons[sh.id] ? `<img src="${shopIcons[sh.id]}" alt="">` : failed ? sh.icon : ''; // the in-game food icon once the shop's 3D scene has drawn it
-  const render = () => {
+  const render = (delay = 150) => {
     const sh = SHOPS[idx], open = shopUnlocked(idx);
     card.innerHTML = `<span class="shop-icon">${iconHtml(sh, open)}</span><b>${sh.name}</b><span class="sub">${
       !open ? `Beat ${SHOPS[idx - 1].name} to unlock` : sh.levels ? '' : 'Coming soon'}</span>`;
@@ -87,7 +87,7 @@ function menu() {
         if (open && sh.menuItem && !shopIcons[sh.id]) shopIcons[sh.id] = menuScene.icon(sh.menuItem);
         if (SHOPS[idx] === sh) card.querySelector('.shop-icon').innerHTML = iconHtml(sh, open);
       } catch (e) { failed = true; card.querySelector('.shop-icon').innerHTML = iconHtml(sh, open); }
-    }, 150);
+    }, delay);
   };
   // Hidden dev unlock: tap the title 5 times to open every shop and level.
   let titleTaps = 0;
@@ -102,11 +102,35 @@ function menu() {
     save.set({});
     render();
   });
-  prevB.addEventListener('click', () => { idx--; render(); });
-  nextB.addEventListener('click', () => { idx++; render(); });
+  prevB.addEventListener('click', () => cloudSwap(() => { idx--; render(0); }));
+  nextB.addEventListener('click', () => cloudSwap(() => { idx++; render(0); }));
   render();
   on(s, '#play', () => go('levels'));
   on(s, '#how', howTo);
+}
+
+// Cloud puffs cover the screen, the map is swapped behind them, then they burst apart.
+function cloudSwap(swap) {
+  if (document.querySelector('.clouds')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+  const c = document.createElement('div');
+  c.className = 'clouds';
+  const COLS = 4, ROWS = 7;
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    const p = document.createElement('i');
+    const px = (x + .5) / COLS, py = (y + .5) / ROWS;
+    p.style.cssText = `left:${px * 100}%;top:${py * 100}%;--dx:${(px - .5) * 70}vw;--dy:${(py - .5) * 45}vh;--d:${Math.round(Math.random() * 110)}ms`;
+    c.appendChild(p);
+  }
+  document.body.appendChild(c);
+  setTimeout(() => {
+    swap();
+    // Queued after the new room is built, so the puffs only part once it is ready.
+    setTimeout(() => {
+      c.classList.add('out');
+      setTimeout(() => c.remove(), 560);
+    }, 120);
+  }, 430);
 }
 
 function howTo() {
