@@ -119,7 +119,7 @@ function cloudSwap(swap) {
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
     const p = document.createElement('i');
     const px = (x + .5) / COLS, py = (y + .5) / ROWS;
-    p.style.cssText = `left:${px * 100}%;top:${py * 100}%;--dx:${(px - .5) * 70}vw;--dy:${(py - .5) * 45}vh;--d:${Math.round(Math.random() * 110)}ms`;
+    p.style.cssText = `left:${px * 100}%;top:${py * 100}%;--dx:${(px - .5) * 70}vw;--dy:${(py - .5) * 45}vh;--d:${Math.round(Math.random() * 60)}ms`;
     c.appendChild(p);
   }
   document.body.appendChild(c);
@@ -128,9 +128,9 @@ function cloudSwap(swap) {
     // Queued after the new room is built, so the puffs only part once it is ready.
     setTimeout(() => {
       c.classList.add('out');
-      setTimeout(() => c.remove(), 560);
-    }, 120);
-  }, 430);
+      setTimeout(() => c.remove(), 350);
+    }, 60);
+  }, 240);
 }
 
 function howTo() {
