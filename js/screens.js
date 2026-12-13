@@ -110,16 +110,17 @@ function menu() {
 }
 
 // Cloud puffs cover the screen, the map is swapped behind them, then they burst apart.
-function cloudSwap(swap) {
+function cloudSwap(swap, slow) {
   if (document.querySelector('.clouds')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
   const c = document.createElement('div');
-  c.className = 'clouds';
+  c.className = slow ? 'clouds slow' : 'clouds';
+  const [jitter, cover, hold, part] = slow ? [110, 430, 120, 560] : [60, 240, 60, 350];
   const COLS = 4, ROWS = 7;
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
     const p = document.createElement('i');
     const px = (x + .5) / COLS, py = (y + .5) / ROWS;
-    p.style.cssText = `left:${px * 100}%;top:${py * 100}%;--dx:${(px - .5) * 70}vw;--dy:${(py - .5) * 45}vh;--d:${Math.round(Math.random() * 60)}ms`;
+    p.style.cssText = `left:${px * 100}%;top:${py * 100}%;--dx:${(px - .5) * 70}vw;--dy:${(py - .5) * 45}vh;--d:${Math.round(Math.random() * jitter)}ms`;
     c.appendChild(p);
   }
   document.body.appendChild(c);
@@ -128,10 +129,12 @@ function cloudSwap(swap) {
     // Queued after the new room is built, so the puffs only part once it is ready.
     setTimeout(() => {
       c.classList.add('out');
-      setTimeout(() => c.remove(), 350);
-    }, 60);
-  }, 240);
+      setTimeout(() => c.remove(), part);
+    }, hold);
+  }, cover);
 }
+
+const startLevel = level => cloudSwap(() => go('gameplay', level), true);
 
 function howTo() {
   let page = 0;
@@ -186,7 +189,7 @@ function levels() {
       : done
         ? `<span class="num">${n}</span><span class="sub starrow">${starRow(n)}</span>`
         : `<span class="num">${n}</span><span class="sub">Goal $${LEVELS[n - 1].goal}</span>`;
-    if (!locked) b.addEventListener('click', () => go('gameplay', n));
+    if (!locked) b.addEventListener('click', () => startLevel(n));
     grid.appendChild(b);
   }
   if (MAX % 3 === 2) grid.appendChild(s.querySelector('#back')); // fills the empty last cell of the grid
@@ -195,7 +198,7 @@ function levels() {
     const b = document.createElement('button');
     b.className = 'tile endless';
     b.innerHTML = `<span class="num">∞ ENDLESS</span><span class="sub">${best.bestMoney ? `Best $${best.bestMoney} · ${best.bestServed} orders` : ''}</span>`;
-    b.addEventListener('click', () => go('gameplay', 'endless'));
+    b.addEventListener('click', () => startLevel('endless'));
     grid.before(b);
   }
   on(s, '#back', () => go('menu'));
@@ -206,7 +209,7 @@ function gameplay(level) {
   const endless = level === 'endless';
   teardown = startGame(app, endless ? 0 : level, curShop().levels, {
     exit: () => go('levels'),
-    restart: () => go('gameplay', level),
+    restart: () => startLevel(level),
     finish: r => go(r.endless ? 'endlessOver' : 'results', r)
   }, { endless });
 }
@@ -228,7 +231,7 @@ function endlessOver({ money, served, wave }) {
       <button class="btn wide" id="levels">Level Select</button>
       <button class="btn wide" id="menu">Main Menu</button>
     </div>`, 'screen center fail');
-  on(s, '#again', () => go('gameplay', 'endless'));
+  on(s, '#again', () => startLevel('endless'));
   on(s, '#levels', () => go('levels'));
   on(s, '#menu', () => go('menu'));
 }
@@ -256,7 +259,7 @@ function results({ level, pass, money, served, lost }) {
       <button class="btn yellow wide" id="again">Try Again</button>
       <button class="btn wide" id="levels">Level Select</button>
     </div>`, 'screen center' + (pass ? '' : ' fail'));
-  if (hasNext) on(s, '#next', () => go('gameplay', level + 1));
-  on(s, '#again', () => go('gameplay', level));
+  if (hasNext) on(s, '#next', () => startLevel(level + 1));
+  on(s, '#again', () => startLevel(level));
   on(s, '#levels', () => go('levels'));
 }
