@@ -31,7 +31,7 @@ export const SHAKE_LEVELS = [
   { time: 150, goal: 32, star2: 72, star3: 134, trays: 3, items: SH, patience: 38, gap: 2.1, maxItems: 4, doubles: true, queue: 2, extra: true, burn: 12, helper: 1, notes: 'Shake rush' },
   { time: 150, goal: 34, star2: 74, star3: 138, trays: 3, items: SH, patience: 36, gap: 2,   maxItems: 4, doubles: true, queue: 2, extra: true, burn: 12, helper: 1, notes: 'Busier shakes' },
   { time: 150, goal: 36, star2: 76, star3: 142, trays: 3, items: SH, patience: 34, gap: 1.9, maxItems: 4, doubles: true, queue: 2, extra: true, burn: 12, helper: 1, notes: 'Shake crunch' },
-  { time: 180, goal: 50, star2: 105, star3: 210, trays: 3, items: SH, patience: 32, gap: 1.8, maxItems: 4, doubles: true, queue: 2, extra: true, burn: 12, helper: 2, puddles: { max: 7, every: 4.5 }, notes: 'Grand finale: puddles and two helpers' }
+  { time: 180, goal: 50, star2: 105, star3: 210, trays: 3, items: SH, patience: 32, gap: 1.8, maxItems: 4, doubles: true, queue: 2, extra: true, burn: 12, helper: 2, notes: 'Grand finale: two helpers' }
 ];
 
 // Coffee Shop only (levels 16-20): the donut levels. Same shape as the shake levels, with a little more patience for the extra walking.
