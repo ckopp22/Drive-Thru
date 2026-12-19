@@ -12,11 +12,11 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = n => Math.floor(Math.random() * n);
 
 // Order = list of item slots, e.g. ['soda', 'burger', 'burger'].
-export function makeOrder(cfg) {
+export function makeOrder(cfg, noShake) {
   const size = 1 + rnd(cfg.maxItems);
   const slots = [];
   while (slots.length < size) {
-    const avail = cfg.items.filter(t => cfg.doubles ? slots.filter(s => s === t).length < 2 : !slots.includes(t));
+    const avail = cfg.items.filter(t => !(noShake && t === 'shake') && cfg.doubles ? slots.filter(s => s === t).length < 2 : !slots.includes(t));
     slots.push(avail[rnd(avail.length)]);
   }
   return slots.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
@@ -38,7 +38,7 @@ export function createOrders(world, cfg, overlay, cb) {
   const lane = []; // cars in line; lane[0] is at the window
   let gapT = cfg.firstCarDelay || TUNING.firstCarDelay;
   let halted = false; // endless game over: no more cars
-  let lastVariant = -1, lastColor = -1;
+  let lastVariant = -1, lastColor = -1, lastSlots = [];
 
   const pick = (n, last) => { let i; do i = rnd(n); while (i === last && n > 1); return i; };
 
@@ -56,7 +56,8 @@ export function createOrders(world, cfg, overlay, cb) {
     const group = makeCar(lastVariant, CAR_COLORS[lastColor]);
     group.position.set(START_X, 0, LANE_Z);
     world.addCar(group);
-    const slots = makeOrder(cfg);
+    const slots = makeOrder(cfg, lastSlots.includes('shake')); // no back to back milkshake orders
+    lastSlots = slots;
     const tag = document.createElement('div');
     tag.className = 'car-tag queued';
     tag.hidden = true;
