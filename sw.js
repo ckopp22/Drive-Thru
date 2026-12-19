@@ -1,4 +1,4 @@
-const CACHE = 'drive-thru-v122';
+const CACHE = 'drive-thru-v123';
 const ASSETS = [
   './',
   './index.html',

@@ -7,6 +7,7 @@ const late = i => (i >= 9 && i <= 18 ? 5 : 0); // extra seconds on levels 10-19 
 //   foods[slot]: icon, machine name, price, cy (glow offset behind the item), surf [x toward room, y] where the finished item sits on its machine.
 //   layout: machine positions ({x, z}; x<0 is the left wall, x>0 the right) for the slots, the extra machines (levels with `extra`) and the bin.
 //   colors: walls/trim (hex) and floor tiles (css).
+const SANTA_STAR3 = [100, 100, 100, 135, 125, 150, 125, 160, 150, 175, 195, 205, 185, 185, 175, 135, 150, 160, 150];
 export const SHOPS = [
   {
     id: 'burger', name: 'Burger Joint', icon: '🍔', menuItem: 'burger', levels: [...LEVELS, ...SHAKE_LEVELS],
@@ -120,7 +121,9 @@ export const SHOPS = [
     colors: { wall: 0xf4ead5, trim: 0xb3262b, tileA: '#f7efdc', tileB: '#c9a66b' }
   },
   {
-    id: 'santa', name: "Santa's Shop", icon: '🎁', menuItem: 'burger', levels: [...LEVELS, ...SHAKE_LEVELS],
+    id: 'santa', name: "Santa's Shop", icon: '🎁', menuItem: 'burger',
+    // Levels 1-19 have their own 3 star scores.
+    levels: [...LEVELS, ...SHAKE_LEVELS].map((l, i) => i < SANTA_STAR3.length ? { ...l, star3: SANTA_STAR3[i] } : l),
     // Burger Joint layout and levels. soda = candy cane, burger = wrapped present, fries = cookies, shake = christmas tree (decorated at either tree table, no ingredient).
     endless: {},
     noNeed: ['shake'], // both tree tables decorate a tree from scratch
